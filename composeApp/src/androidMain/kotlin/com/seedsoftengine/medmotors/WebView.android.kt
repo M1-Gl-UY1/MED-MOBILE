@@ -4,7 +4,9 @@ import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import android.webkit.*
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
@@ -19,6 +21,11 @@ actual fun WebViewScreen(url: String) {
         webView?.goBack()
     }
 
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .statusBarsPadding()
+    ) {
     AndroidView(
         modifier = Modifier.fillMaxSize(),
         factory = { context ->
@@ -77,4 +84,5 @@ actual fun WebViewScreen(url: String) {
             }
         }
     )
+    } // close Box
 }
