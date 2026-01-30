@@ -1,35 +1,63 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# MED Motors — Application Mobile
 
-* [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./composeApp/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./composeApp/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./composeApp/src/jvmMain/kotlin)
-    folder is the appropriate location.
+Application mobile Android et iOS pour MED Motors, construite avec Kotlin Multiplatform (Compose). L'app embarque le site web https://med-motor.duckdns.org dans une WebView native pour une experience fluide.
 
-* [/iosApp](./iosApp/iosApp) contains iOS applications. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+## Technologies
 
-### Build and Run Android Application
+- **Kotlin Multiplatform** (KMP) avec Compose Multiplatform
+- **Android** : WebView (android.webkit) avec support cookies, DOM storage, navigation retour
+- **iOS** : WKWebView avec persistent data store, swipe back navigation
+- **Splash Screen** : Compose anime (logo MED + loader) + splash natif Android/iOS
 
-To build and run the development version of the Android app, use the run configuration from the run widget
-in your IDE’s toolbar or build it directly from the terminal:
-- on macOS/Linux
-  ```shell
-  ./gradlew :composeApp:assembleDebug
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :composeApp:assembleDebug
-  ```
+## Fonctionnalites
 
-### Build and Run iOS Application
+- WebView chargeant https://med-motor.duckdns.org
+- Splash screen avec logo MED Motors et animation de chargement
+- Conservation des etats (localStorage, cookies, sessions)
+- Navigation retour Android (bouton physique) et swipe iOS
+- Liens externes ouverts dans le navigateur systeme
+- Liens internes (med-motor.duckdns.org) restes dans l'app
 
-To build and run the development version of the iOS app, use the run configuration from the run widget
-in your IDE’s toolbar or open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+## Structure du projet
 
----
+```
+MED MOBILE/
+├── composeApp/
+│   └── src/
+│       ├── commonMain/kotlin/.../
+│       │   └── App.kt              # Splash screen + navigation commune
+│       ├── androidMain/kotlin/.../
+│       │   ├── MainActivity.kt      # Point d'entree Android
+│       │   └── WebView.android.kt   # WebView Android native
+│       └── iosMain/kotlin/.../
+│           ├── MainViewController.kt # Point d'entree iOS
+│           └── WebView.ios.kt        # WKWebView iOS native
+├── iosApp/                           # Projet Xcode
+│   └── iosApp/
+│       ├── Info.plist                # Config iOS (ATS, splash)
+│       └── Assets.xcassets/          # Icones et splash assets
+├── gradle/libs.versions.toml        # Versions des dependances
+└── build.gradle.kts                  # Configuration Gradle
+```
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+## Build et execution
+
+### Android
+
+```bash
+# Installer sur un appareil connecte
+./gradlew :composeApp:installDebug
+
+# Ou ouvrir dans Android Studio et Run
+```
+
+### iOS
+
+Ouvrir `iosApp/iosApp.xcodeproj` dans Xcode et Run sur simulateur ou appareil.
+
+## Configuration
+
+- **URL cible** : definie dans `App.kt` → `const val WEB_URL = "https://med-motor.duckdns.org"`
+- **Package** : `com.seedsoftengine.medmotors`
+- **Min SDK Android** : 24 (Android 7.0)
+- **Target SDK** : 36
