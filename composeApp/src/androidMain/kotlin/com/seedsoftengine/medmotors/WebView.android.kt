@@ -66,13 +66,14 @@ actual fun WebViewScreen(url: String) {
                 webChromeClient = WebChromeClient()
 
                 // Enable cookies
+                val wv = this
                 CookieManager.getInstance().apply {
                     setAcceptCookie(true)
-                    setAcceptThirdPartyCookies(this@apply as WebView?, true)
+                    setAcceptThirdPartyCookies(wv, true)
                 }
 
                 loadUrl(url)
-                webView = this
+                webView = wv
             }
         }
     )
